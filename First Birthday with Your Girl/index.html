@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1245">
+  <title>Happy Birthday, My Love </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="intro0">
+
+  <noscript>
+    <p style="padding:2rem;font-family:sans-serif">This little surprise needs JavaScript. Please turn it on and reload the page 💜</p>
+  </noscript>
+
+  <!-- Shared SVG colours used by the cake (kept here so copies of the cake can use them too) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gTier1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f0679f"/>
+        <stop offset="0.3" stop-color="#ffb3d1"/>
+        <stop offset="0.7" stop-color="#ff86b6"/>
+        <stop offset="1" stop-color="#d94a8c"/>
+      </linearGradient>
+      <linearGradient id="gTier2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#b58cf0"/>
+        <stop offset="0.3" stop-color="#f4e8ff"/>
+        <stop offset="0.7" stop-color="#d6b8ff"/>
+        <stop offset="1" stop-color="#9d6fe0"/>
+      </linearGradient>
+      <linearGradient id="gTop1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff7fb"/>
+        <stop offset="1" stop-color="#ffd3e6"/>
+      </linearGradient>
+      <linearGradient id="gTop2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#eedbff"/>
+      </linearGradient>
+      <radialGradient id="gPlate" cx="0.5" cy="0.4" r="0.7">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.75" stop-color="#efe3fb"/>
+        <stop offset="1" stop-color="#c9b2e8"/>
+      </radialGradient>
+      <radialGradient id="gFlame" cx="0.5" cy="0.75" r="0.7">
+        <stop offset="0" stop-color="#fffbe0"/>
+        <stop offset="0.35" stop-color="#ffe066"/>
+        <stop offset="0.75" stop-color="#ff9a2e"/>
+        <stop offset="1" stop-color="#ff5a1f"/>
+      </radialGradient>
+      <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffd27a" stop-opacity="0.85"/>
+        <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Layers that sit behind / above every screen -->
+  <div id="floaters" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- BACKGROUND MUSIC: put Dandelions.m4a inside the "media" folder -->
+  <audio id="bgm" src="media/Dandelions.m4a" loop preload="auto"></audio>
+
+  <button id="musicBtn" class="music-btn" type="button" aria-label="Pause music" title="Pause / play music">
+    <span class="music-icon" aria-hidden="true">♪</span>
+  </button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="app">
+
+    <!-- ============ 0. WELCOME ============ -->
+    <section class="screen theme-welcome" id="screen-intro0">
+      <div class="stars" data-stars="50"></div>
+      <div class="stage welcome-stage">
+        <p class="welcome-line welcome-1">First Birthday with Your Girl.</p>
+        <p class="script welcome-line welcome-2">Tadaaa!!!</p>
+        <p class="welcome-line welcome-3">Let's make this special.</p>
+        <button class="btn btn-delayed" type="button" id="intro0Btn" style="animation-delay:3.6s">Continue 💜</button>
+      </div>
+    </section>
+
+    <!-- ============ 1. FIRST TEASING MESSAGE ============ -->
+    <section class="screen theme-night" id="screen-intro1">
+      <div class="stars" data-stars="70"></div>
+      <div class="stage intro-stage">
+        <div class="intro-emoji" aria-hidden="true">😎</div>
+        <h1 class="tease-text" data-letters>Why so hurry?</h1>
+        <button class="btn btn-delayed" type="button" id="intro1Btn">Continue 💜</button>
+      </div>
+    </section>
+
+    <!-- ============ 2. SECOND TEASING MESSAGE ============ -->
+    <section class="screen theme-night theme-night-rose" id="screen-intro2">
+      <div class="stars" data-stars="70"></div>
+      <div class="stage intro-stage">
+        <div class="intro-emoji" aria-hidden="true">🙈</div>
+        <h1 class="tease-text tease-long" data-letters>You really thought I would make it easy for you?</h1>
+        <button class="btn btn-delayed" type="button" id="intro2Btn">Continue 💜</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. PASSWORD ============ -->
+    <section class="screen theme-lavender" id="screen-password">
+      <div class="stage">
+        <div class="glass-card pw-card" id="pwCard">
+          <div class="lock" id="pwLock" aria-hidden="true">🔒</div>
+          <h2 class="script card-title">A little secret first</h2>
+          <p class="pw-hint">It's our anniversary day</p>
+          <div class="pw-row">
+            <div class="pw-field">
+              <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8" placeholder="8 digits" aria-label="Password">
+              <button id="pwToggle" class="pw-toggle" type="button" aria-label="Show or hide the password">👁</button>
+            </div>
+            <button id="pwBtn" class="btn" type="button">Enter 💌</button>
+          </div>
+          <p id="pwMessage" class="pw-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. BIRTHDAY GREETING ============ -->
+    <section class="screen theme-sunrise" id="screen-birthday">
+      <div class="sun-rays" aria-hidden="true"></div>
+      <div class="balloons" id="balloons" aria-hidden="true"></div>
+      <div class="stage birthday-stage">
+        <h1 class="bday-title" aria-label="HAPPY BIRTHDAYYY MY LOVE ❤️😘">
+          <span class="bday-line bday-line-1" id="bdayLine1" aria-hidden="true">HAPPY BIRTHDAYYY</span>
+          <span class="bday-line bday-line-2" aria-hidden="true"><span id="bdayLine2">MY LOVE</span> <span class="bday-emoji">💜😘</span></span>
+        </h1>
+        <button class="btn btn-delayed btn-gold" type="button" id="toScrapbookBtn">Open our scrapbook 📖</button>
+      </div>
+    </section>
+
+    <!-- ============ 5. SCRAPBOOK ============ -->
+    <section class="screen theme-desk" id="screen-scrapbook">
+      <div class="stage book-stage">
+        <h2 class="script screen-title">Our Little Scrapbook</h2>
+
+        <div class="book-wrap" id="bookWrap">
+          <div class="book" id="book">
+            <div class="board board-left"></div>
+            <div class="board board-right"></div>
+
+            <!-- The last page (what you see after turning every page) -->
+            <div class="book-base paper">
+              <div class="page-shade"></div>
+              <div class="end-page">
+                <div class="end-heart" aria-hidden="true">💜</div>
+                <p class="script end-title">That's us, so far</p>
+                <p class="end-text">More pages to come...</p>
+                <button class="btn btn-small" type="button" id="closeBookInPage">Close the book 📕</button>
+              </div>
+            </div>
+
+            <!-- The turning pages get created here by script.js -->
+            <div class="leaves" id="leaves"></div>
+          </div>
+        </div>
+
+        <p class="book-hint" id="bookHint">Tap the cover to open it ✨</p>
+
+        <div class="book-controls">
+          <button class="round-btn" type="button" id="prevPage" aria-label="Previous page">‹</button>
+          <span class="page-info" id="pageInfo">Closed</span>
+          <button class="round-btn" type="button" id="nextPage" aria-label="Next page">›</button>
+        </div>
+
+        <div class="book-actions">
+          <button class="btn btn-ghost btn-small" type="button" id="closeBookBtn" hidden>Close the book 📕</button>
+          <button class="btn" type="button" id="toCakeBtn" hidden>Now for the cake 🎂</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. BIRTHDAY CAKE ============ -->
+    <section class="screen theme-dusk" id="screen-cake">
+      <div class="bokeh" aria-hidden="true"></div>
+      <div class="stage cake-stage">
+        <h2 class="script screen-title" id="cakeTitle">Make a wish, my love</h2>
+        <p class="wish-subtitle">What else are you gonna wish when you already have mee???</p>
+
+        <div class="cake-area" id="cakeArea">
+          <div class="cake-glow" id="cakeGlow"></div>
+
+          <!-- Plate (separate so it does not split when the cake is cut) -->
+          <svg class="plate-svg" viewBox="0 70 400 340" aria-hidden="true">
+            <ellipse cx="200" cy="372" rx="188" ry="30" fill="rgba(20,0,40,0.35)"/>
+            <ellipse cx="200" cy="362" rx="188" ry="31" fill="url(#gPlate)"/>
+            <ellipse cx="200" cy="360" rx="172" ry="26" fill="none" stroke="#d9c4f2" stroke-width="2"/>
+          </svg>
+
+          <div class="cut-face" id="cutFace" aria-hidden="true"><span>💜</span></div>
+
+          <!-- The cake -->
+          <svg class="cake-svg" id="cakeSvg" viewBox="0 70 400 340" role="img" aria-label="A two tier birthday cake with a number 2 candle and a number 3 candle">
+            <!-- Bottom tier -->
+            <path d="M50 290 L50 350 A150 34 0 0 0 350 350 L350 290 Z" fill="url(#gTier1)"/>
+            <ellipse cx="200" cy="290" rx="150" ry="34" fill="url(#gTop1)"/>
+            <path id="drip1" fill="#fff4f9"/>
+            <g id="pearls1"></g>
+
+            <!-- Top tier -->
+            <path d="M95 230 L95 290 A105 25 0 0 0 305 290 L305 230 Z" fill="url(#gTier2)"/>
+            <path d="M95 262 A105 25 0 0 0 305 262" fill="none" stroke="#a678e8" stroke-width="6" opacity="0.65"/>
+            <ellipse cx="200" cy="230" rx="105" ry="25" fill="url(#gTop2)"/>
+            <path id="drip2" fill="#ffffff"/>
+            <g id="pearls2"></g>
+
+            <!-- Message on the cake -->
+            <path id="msgPath" d="M66 335 Q200 373 334 335" fill="none"/>
+            <text class="cake-writing" font-size="32" textLength="250" lengthAdjust="spacing">
+              <textPath href="#msgPath" xlink:href="#msgPath" startOffset="50%" text-anchor="middle">Happy Birthday My Baby</textPath>
+            </text>
+
+            <!-- Little strawberries -->
+            <text x="132" y="250" font-size="19" text-anchor="middle">🍓</text>
+            <text x="268" y="250" font-size="19" text-anchor="middle">🍓</text>
+            <text x="200" y="257" font-size="17" text-anchor="middle">🍓</text>
+
+            <!-- Candle number 2 (the candle IS the number) -->
+            <g class="candle" id="candle2" transform="translate(138 142)">
+              <ellipse cx="29" cy="90" rx="31" ry="6" fill="rgba(70,10,60,0.28)"/>
+              <path d="M8 24 C8 -2, 50 -2, 50 24 C50 44, 24 56, 8 82 L52 82" fill="none" stroke="#c2285f" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 24 C8 -2, 50 -2, 50 24 C50 44, 24 56, 8 82 L52 82" fill="none" stroke="#ff8fbd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 24 C8 -2, 50 -2, 50 24 C50 44, 24 56, 8 82 L52 82" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 14" opacity="0.4"/>
+              <path d="M5 24 C5 2, 24 -3, 34 -1" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+              <line class="wick" x1="29" y1="-4" x2="29" y2="-15" stroke="#3a2a2a" stroke-width="2.6" stroke-linecap="round"/>
+              <circle class="ember" cx="29" cy="-15" r="2.6" fill="#ff6a2b"/>
+              <g class="flame" id="flame2" transform="translate(29 -14)">
+                <g class="flame-lean"><g class="flame-inner">
+                  <circle cx="0" cy="-16" r="30" fill="url(#gGlow)"/>
+                  <path d="M0 -34 C10 -20 12 -10 6 -3 C3 1 -3 1 -6 -3 C-12 -10 -10 -20 0 -34 Z" fill="url(#gFlame)"/>
+                  <path d="M0 -15 C4 -10 4 -5 0 -2 C-4 -5 -4 -10 0 -15 Z" fill="#fffbe6" opacity="0.9"/>
+                </g></g>
+              </g>
+            </g>
+
+            <!-- Candle number 3 -->
+            <g class="candle" id="candle3" transform="translate(206 142)">
+              <ellipse cx="28" cy="90" rx="31" ry="6" fill="rgba(70,10,60,0.28)"/>
+              <path d="M8 16 C12 -4, 46 -2, 44 22 C43 34, 32 40, 24 42 C40 44, 52 54, 48 68 C44 86, 12 90, 6 72" fill="none" stroke="#6f3fc4" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 16 C12 -4, 46 -2, 44 22 C43 34, 32 40, 24 42 C40 44, 52 54, 48 68 C44 86, 12 90, 6 72" fill="none" stroke="#b995ff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 16 C12 -4, 46 -2, 44 22 C43 34, 32 40, 24 42 C40 44, 52 54, 48 68 C44 86, 12 90, 6 72" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="6 14" opacity="0.4"/>
+              <path d="M5 16 C9 0, 24 -3, 32 -1" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+              <line class="wick" x1="28" y1="-3" x2="28" y2="-14" stroke="#3a2a2a" stroke-width="2.6" stroke-linecap="round"/>
+              <circle class="ember" cx="28" cy="-14" r="2.6" fill="#ff6a2b"/>
+              <g class="flame" id="flame3" transform="translate(28 -13)">
+                <g class="flame-lean"><g class="flame-inner">
+                  <circle cx="0" cy="-16" r="30" fill="url(#gGlow)"/>
+                  <path d="M0 -34 C10 -20 12 -10 6 -3 C3 1 -3 1 -6 -3 C-12 -10 -10 -20 0 -34 Z" fill="url(#gFlame)"/>
+                  <path d="M0 -15 C4 -10 4 -5 0 -2 C-4 -5 -4 -10 0 -15 Z" fill="#fffbe6" opacity="0.9"/>
+                </g></g>
+              </g>
+            </g>
+          </svg>
+
+          <div class="smoke-layer" id="smokeLayer" aria-hidden="true"></div>
+
+          <!-- Knife for the cake cutting -->
+          <svg class="knife" id="knife" viewBox="0 0 40 220" aria-hidden="true">
+            <rect x="12" y="0" width="16" height="70" rx="8" fill="#b4408a"/>
+            <rect x="10" y="62" width="20" height="10" rx="3" fill="#e9c46a"/>
+            <path d="M12 72 L28 72 L28 196 Q28 208 20 218 Q12 208 12 196 Z" fill="#e6ecf5"/>
+            <path d="M16 76 L16 196 Q16 204 20 212" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <div class="blow-meter" id="blowMeter" hidden><span id="blowFill"></span></div>
+        <p class="cake-message" id="cakeMessage">Blow into your microphone, or tap the button, to blow out the candles</p>
+
+        <div class="cake-actions">
+          <button class="btn" type="button" id="micBtn2">🎤 Blow with your breath</button>
+          <button class="btn btn-ghost" type="button" id="blowBtn">💨 Blow out the candles</button>
+          <button class="btn btn-gold" type="button" id="toLetterBtn" hidden>Open my letter 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. THE LETTER ============ -->
+    <section class="screen theme-window" id="screen-letter">
+      <div class="stars" data-stars="60"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="stage letter-stage">
+
+        <div class="envelope-stage" id="envelopeStage">
+          <p class="script env-hint" id="envHint">I wrote you something, tonight...</p>
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-letter"><span class="script">For you</span></div>
+            <div class="env-front env-front-left"></div>
+            <div class="env-front env-front-right"></div>
+            <div class="env-front env-front-bottom"></div>
+            <div class="env-seal" aria-hidden="true">💜</div>
+          </div>
+          <p class="env-tap" id="envTap">Tap the envelope</p>
+        </div>
+
+        <div class="paper-stage" id="paperStage" hidden>
+          <div class="letter-paper" id="paper" tabindex="0">
+            <div class="paper-stamp" aria-hidden="true">💜</div>
+            <p class="script letter-greeting reveal">Dear My Love,</p>
+
+            <p class="reveal">I always wanted to tell you everything in my heart. But I'm not good with words when I'm with you (I mean, during the daytime). So, I'm writing this at night.</p>
+
+            <p class="reveal">First of all, I wish the happiest birthday to you, my babyy. May all your dreams come true. And I wish you to be happy not only today but every day. You deserve to be happy, even though you think you don't.</p>
+
+            <p class="reveal">And you need to know that you're the best thing that happened to me. And I'm glad that you asked me to be your life partner. Since we started dating (almost 11 months), you've become the centre of my world. The main reason for my happiness and sadness. And that's why, my love, I'm crying over the smallest things when it comes to you. And it doesn't mean I'm not happy with you, okay? I'm the happiest when I'm with you.</p>
+
+            <p class="reveal">I know I annoy you, as it is my full-time job since the day we met, and I'm so sorry for that (no, I'm not. Hehe). But seriously, thank you for bearing with mee. And don't worry, I'll continue to annoy you till the very end.</p>
+
+            <p class="reveal">I wanted to make this day a little special for you because it's YOUR day. I think I succeeded. Let me know, okay?</p>
+
+            <p class="reveal">Finally, it was really hard to keep this website a secret from you. You should appreciate that I kept my mouth shut and made this a surprise. You have that magical way of making me talk about anything and everything.</p>
+
+            <p class="reveal">And again, happiest birthday, my dear. I hope you enjoyed this little website of yours. I love you to the moon and back, and I want to grow old with you and only you.</p>
+
+            <p class="script letter-signoff reveal" id="letterSignoff">Forever yours.</p>
+          </div>
+          <p class="scroll-hint" id="scrollHint">Scroll to read it all ↓</p>
+          <button class="btn btn-gold letter-next" type="button" id="toFinalBtn" hidden>One last thing... 🎵</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 8. SONG INTRODUCTION ============ -->
+    <section class="screen theme-quiet" id="screen-transition">
+      <div class="stars" data-stars="90"></div>
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="stage transition-stage">
+        <p class="final-intro" id="finalIntro">Before I let you go from this sweet website of yours, listen to this part of the song. It always reminds me of you.</p>
+        <button class="btn btn-delayed-late btn-gold" type="button" id="playSongBtn">Play the song 🎧</button>
+      </div>
+    </section>
+
+    <!-- ============ 9. LYRIC VIDEO ============ -->
+    <section class="screen theme-aurora" id="screen-lyrics">
+      <!-- The song: put Ye_Tune_Kya_kiya.mp4 inside the "media" folder -->
+      <video id="finalVideo" class="lyric-video" src="media/Ye_Tune_Kya_kiya.mp4" playsinline preload="auto"></video>
+      <div class="lyric-bg" aria-hidden="true">
+        <span class="blob blob-a"></span><span class="blob blob-b"></span><span class="blob blob-c"></span>
+      </div>
+      <div class="stars" data-stars="50"></div>
+
+      <div class="stage lyric-stage">
+        <p class="script lyric-title">Ye Tune Kya Kiya</p>
+        <div class="lyric-window" id="lyricWindow" aria-live="polite"></div>
+        <div class="lyric-footer">
+          <div class="lyric-progress"><span id="lyricProgress"></span></div>
+          <div class="lyric-controls">
+            <button class="round-btn" type="button" id="lyricRestart" aria-label="Start the song again">↺</button>
+            <button class="round-btn round-btn-big" type="button" id="lyricPlay" aria-label="Play or pause the song">❚❚</button>
+          </div>
+        </div>
+        <p class="lyric-error" id="lyricError" hidden></p>
+      </div>
+
+      <div class="finale" id="finale" hidden>
+        <p class="script finale-text">I love you to the moon and back</p>
+        <p class="finale-sub">Happy birthday, my love 💜</p>
+        <button class="btn" type="button" id="finaleReplay">Listen again 🔁</button>
+      </div>
+
+      <!-- Hidden helper for setting exact lyric times (open index.html#sync) -->
+      <aside class="sync-panel" id="syncPanel" hidden>
+        <strong>Lyric timing helper</strong>
+        <p class="sync-note">Press Play. Every time a new line starts in the song, press <b>Space</b> (or the Mark button). Press <b>G</b> if the singing stops and the line should disappear. When finished, press Copy and paste the result over the LYRICS list in script.js.</p>
+        <p class="sync-next">Next line to mark: <em id="syncNext">-</em></p>
+        <div class="sync-buttons">
+          <button type="button" id="syncPlay">Play / Pause</button>
+          <button type="button" id="syncMark">Mark line (Space)</button>
+          <button type="button" id="syncGap">Hide line (G)</button>
+          <button type="button" id="syncUndo">Undo</button>
+          <button type="button" id="syncPreview">Preview</button>
+          <button type="button" id="syncCopy">Copy code</button>
+        </div>
+        <textarea id="syncOutput" readonly rows="5" aria-label="Lyric timing code"></textarea>
+      </aside>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
